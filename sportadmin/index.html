@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lathund för Sportadmin | Registercentralen</title>
+<meta name="description" content="Lathund för Sportadmins support: hur en förening kommer igång med Registercentralen, vilka som läses in, vad som sker automatiskt, manuell granskning och vart ni hänvisar.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Samma tokens och komponenter som infosidorna (info.registercentralen.com/style.css), visuell profil 1.0 */
+:root{color-scheme:light;--bla:#5B80C0;--marin:#15294D;--marin-hover:#22396A;--bla-mork:#35538A;--bla-ton:#EEF2FA;--vit:#FFFFFF;--vit-ton:#F6F8FC;--linje:#D6DEEC;--text:#1F2937;--text-sekundar:#6B7280;--radius-s:6px;--radius-m:12px;--radius-l:18px;--shadow-kort:0 4px 18px rgba(31,41,55,0.06)}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{font-family:"Source Sans 3",Arial,Helvetica,sans-serif;font-size:18px;line-height:1.6;color:var(--text);background:var(--vit);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,h4{color:var(--text);font-weight:700;letter-spacing:-0.015em}
+a:focus-visible{outline:2px solid var(--bla-mork);outline-offset:2px;border-radius:2px}
+.logo{display:block;height:24px;width:auto}
+.header{position:sticky;top:0;z-index:40;background:var(--vit);border-bottom:1px solid var(--linje)}
+.header-inner{max-width:75rem;margin:0 auto;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.header-inner .logo{color:var(--text)}
+.header-login{font-size:15px;font-weight:600;color:var(--vit);background:var(--marin);text-decoration:none;padding:8px 16px;border-radius:var(--radius-s);flex:none}
+.header-login:hover{background:var(--marin-hover)}
+.hero{background:var(--vit-ton);border-bottom:1px solid var(--linje)}
+.hero-inner{max-width:42.5rem;margin:0 auto;padding:64px 20px 56px}
+.hero h1{font-size:44px;line-height:1.15;letter-spacing:-0.02em;margin-bottom:12px}
+.hero p{font-size:20px;line-height:1.5}
+.content{max-width:42.5rem;margin:0 auto;padding:48px 20px 64px}
+.section{margin-bottom:48px}
+.section h2{font-size:30px;line-height:1.2;margin-bottom:16px}
+.section h3{font-size:21px;line-height:1.3;margin:28px 0 12px}
+.section p{font-size:18px;margin-bottom:16px}
+.divider{height:1px;background:var(--linje);margin:48px 0}
+.callout{border-radius:var(--radius-m);padding:24px;margin-bottom:40px}
+.callout.important{background:var(--vit);border:1px solid var(--linje);border-left:4px solid var(--marin)}
+.callout.tip{background:var(--bla-ton)}
+.callout.success{background:var(--vit-ton);border:1px solid var(--linje)}
+.callout-title{font-weight:700;font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.callout.important .callout-title{color:var(--marin)}
+.callout.tip .callout-title,.callout.success .callout-title{color:var(--bla-mork)}
+.callout p{font-size:17px;line-height:1.55;margin:0}
+.callout p+p{margin-top:10px}
+.callout-title svg{flex:none}
+.process-flow{display:flex;flex-direction:column;margin:24px 0}
+.process-step{display:flex;gap:20px}
+.process-indicator{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.process-number{width:36px;height:36px;border-radius:50%;background:var(--bla);color:var(--vit);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex-shrink:0}
+.process-line{width:2px;flex:1;background:var(--linje);min-height:24px}
+.process-step:last-child .process-line{display:none}
+.process-content{padding-bottom:32px}
+.process-step:last-child .process-content{padding-bottom:0}
+.process-content h4{font-size:19px;line-height:1.3;margin:6px 0}
+.process-content p{font-size:17px;margin-bottom:0}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
+.feature-card{display:flex;gap:14px;align-items:flex-start;padding:20px;background:var(--vit);border:1px solid var(--linje);border-radius:var(--radius-m);box-shadow:var(--shadow-kort)}
+.feature-card>svg{width:22px;height:22px;color:var(--bla);flex-shrink:0;margin-top:2px}
+.feature-text h4{font-size:18px;margin-bottom:4px}
+.feature-text p{font-size:16px;margin:0}
+.price{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:20px 0}
+.price div{background:var(--bla-ton);border-radius:var(--radius-m);padding:18px 20px}
+.price h4{font-size:14px;color:var(--bla-mork);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.price strong{display:block;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.price p{font-size:15px;margin:4px 0 0;line-height:1.45}
+.action-card{background:var(--vit);border:1px solid var(--linje);border-radius:var(--radius-m);padding:20px 24px;margin-bottom:16px}
+.action-card h4{font-size:18px;line-height:1.3;display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.action-card h4 svg{flex-shrink:0;stroke:var(--bla)}
+.action-card p{font-size:17px;margin:0}
+.action-card a{color:var(--bla-mork);font-weight:600;text-decoration:none}
+.action-card a:hover{text-decoration:underline}
+.badge{display:inline-block;font-size:14px;font-weight:600;padding:1px 10px;border-radius:999px;vertical-align:middle;background:var(--bla-ton);color:var(--bla-mork)}
+.reason-list{padding-left:22px;margin:16px 0;display:grid;gap:10px}
+.reason-list li{font-size:17px}
+.reason-list li::marker{color:var(--bla)}
+.faq-item{padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--linje)}
+.faq-item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.faq-item h3{font-size:20px;line-height:1.3;margin:0 0 8px}
+.faq-item p{font-size:17px;margin:0}
+.faq-item p+p{margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--marin);color:var(--vit);text-decoration:none;padding:12px 20px;border-radius:var(--radius-s);font-weight:600;font-size:16px;min-height:44px}
+.btn:hover{background:var(--marin-hover)}
+.btn-group{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.callout p a,.faq-item p a,.process-content p a,.section>p a{color:var(--bla-mork);font-weight:600;text-decoration:none}
+.callout p a:hover,.faq-item p a:hover,.process-content p a:hover,.section>p a:hover{text-decoration:underline}
+.help-box{background:var(--vit-ton);border:1px solid var(--linje);border-radius:var(--radius-l);padding:32px;text-align:center;margin:0 auto;max-width:42.5rem}
+.help-box h3{font-size:22px;margin-bottom:8px}
+.help-box p{font-size:18px;margin:0}
+.help-box a{color:var(--bla-mork);font-weight:600;text-decoration:none}
+.help-wrap{padding:0 20px 64px}
+.footer{background:var(--marin);color:var(--vit);font-size:15px}
+.footer-inner{max-width:75rem;margin:0 auto;padding:48px 20px 28px}
+.footer .logo{color:var(--vit)}
+.footer-text{margin-top:16px;max-width:22rem;line-height:1.5}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
+.footer a{color:var(--vit);text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.75)}
+@media(max-width:600px){.header-inner{height:56px;padding:0 16px}.logo{height:20px}.hero-inner{padding:40px 16px}.hero h1{font-size:34px}.hero p{font-size:18px}.content{padding:32px 16px 48px}.section h2{font-size:26px}.help-wrap{padding:0 16px 48px}.help-box{padding:24px}.footer-inner{padding:40px 16px 24px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="rc-logo" viewBox="0 0 758 91"><g transform="translate(1.82 0.68) scale(0.7725)"><path fill="#5B80C0" d="M50 3 L92 20 V52 C92 80 74 101 50 113 C26 101 8 80 8 52 V20 Z"/><path fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M29 57 L44 72 L72 42"/></g><g fill="currentColor"><path d="M105.16 67.01V9.63H125.84Q131.91 9.63 136.93 11.26Q141.95 12.89 144.94 16.8Q147.93 20.72 147.93 27.49Q147.93 34.09 144.94 38.23Q141.95 42.37 136.93 44.35Q131.91 46.33 125.84 46.33H118.1V67.01ZM118.1 36.03H124.79Q129.89 36.03 132.57 33.87Q135.26 31.72 135.26 27.49Q135.26 23.27 132.57 21.6Q129.89 19.93 124.79 19.93H118.1ZM136.23 67.01 123.47 42.98 132.44 34.62 150.75 67.01Z"/><path d="M174.51 68.06Q168.26 68.06 163.24 65.33Q158.23 62.61 155.32 57.5Q152.42 52.4 152.42 45.18Q152.42 38.05 155.37 32.95Q158.31 27.85 163.07 25.07Q167.82 22.3 173.01 22.3Q179.26 22.3 183.39 25.07Q187.53 27.85 189.55 32.6Q191.58 37.35 191.58 43.25Q191.58 44.92 191.4 46.55Q191.23 48.17 191.05 49.14H162.45L162.27 40.17H180.49Q180.49 36.73 178.82 34.49Q177.15 32.25 173.27 32.25Q171.16 32.25 169.14 33.39Q167.11 34.53 165.79 37.35Q164.47 40.17 164.56 45.18Q164.65 50.11 166.37 52.93Q168.08 55.74 170.72 56.93Q173.36 58.12 176.27 58.12Q178.82 58.12 181.15 57.37Q183.48 56.62 185.77 55.3L189.99 63.22Q186.74 65.51 182.6 66.79Q178.47 68.06 174.51 68.06Z"/><path d="M213.05 85.57Q207.95 85.57 203.77 84.39Q199.59 83.2 197.17 80.78Q194.75 78.36 194.75 74.49Q194.75 71.76 196.37 69.56Q198 67.36 200.99 65.69V65.33Q199.32 64.19 198.13 62.39Q196.95 60.58 196.95 57.94Q196.95 55.57 198.35 53.41Q199.76 51.25 201.87 49.76V49.41Q199.5 47.82 197.74 44.83Q195.98 41.84 195.98 38.05Q195.98 32.86 198.53 29.34Q201.08 25.82 205.22 24.06Q209.35 22.3 214.02 22.3Q215.87 22.3 217.58 22.57Q219.3 22.83 220.79 23.36H236.72V32.77H229.42V33.13Q230.3 34.27 230.74 35.63Q231.18 37 231.18 38.67Q231.18 43.6 228.89 46.81Q226.6 50.02 222.69 51.61Q218.77 53.19 214.02 53.19Q212.87 53.19 211.55 52.97Q210.23 52.75 208.74 52.31Q207.95 53.01 207.55 53.72Q207.15 54.42 207.15 55.57Q207.15 57.15 208.65 57.99Q210.15 58.82 213.75 58.82H220.79Q228.89 58.82 233.16 61.42Q237.43 64.01 237.43 69.91Q237.43 74.4 234.43 77.96Q231.44 81.53 225.99 83.55Q220.53 85.57 213.05 85.57ZM214.02 45.36Q215.78 45.36 217.1 44.52Q218.42 43.69 219.21 42.1Q220 40.52 220 38.05Q220 34.53 218.29 32.77Q216.57 31.01 214.02 31.01Q211.47 31.01 209.75 32.77Q208.03 34.53 208.03 38.05Q208.03 40.52 208.87 42.1Q209.71 43.69 211.03 44.52Q212.35 45.36 214.02 45.36ZM215.07 77.48Q217.98 77.48 220.22 76.77Q222.47 76.07 223.79 74.84Q225.11 73.61 225.11 72.11Q225.11 70 223.35 69.34Q221.59 68.68 218.42 68.68H213.93Q211.64 68.68 210.28 68.55Q208.91 68.41 207.77 68.15Q206.54 69.21 205.97 70.22Q205.39 71.23 205.39 72.46Q205.39 74.93 208.08 76.2Q210.76 77.48 215.07 77.48Z"/><path d="M242.27 67.01V23.36H255.2V67.01ZM248.69 16.93Q245.43 16.93 243.41 15.09Q241.39 13.24 241.39 10.16Q241.39 7.08 243.41 5.23Q245.43 3.38 248.69 3.38Q251.95 3.38 253.97 5.23Q255.99 7.08 255.99 10.16Q255.99 13.24 253.97 15.09Q251.95 16.93 248.69 16.93Z"/><path d="M277.2 68.06Q272.89 68.06 268.31 66.39Q263.74 64.72 260.48 61.55L265.94 54.25Q268.93 56.62 271.88 57.55Q274.83 58.47 277.55 58.47Q280.46 58.47 281.78 57.46Q283.1 56.45 283.1 54.77Q283.1 53.28 281.91 52.31Q280.72 51.34 278.83 50.59Q276.94 49.85 274.56 48.97Q271.39 47.82 268.75 46.06Q266.11 44.3 264.49 41.84Q262.86 39.37 262.86 35.94Q262.86 29.78 267.48 26.04Q272.1 22.3 279.58 22.3Q284.33 22.3 288.25 23.84Q292.16 25.38 294.98 27.85L289.43 35.06Q287.06 33.39 284.68 32.64Q282.31 31.89 280.02 31.89Q277.47 31.89 276.23 32.86Q275 33.83 275 35.33Q275 36.56 275.88 37.44Q276.76 38.32 278.57 39.07Q280.37 39.81 283.1 40.69Q286.44 41.84 289.21 43.55Q291.99 45.27 293.57 47.82Q295.15 50.37 295.15 53.98Q295.15 57.94 293.09 61.11Q291.02 64.28 287.06 66.17Q283.1 68.06 277.2 68.06Z"/><path d="M316.19 67.97Q308.09 67.97 304.57 63.27Q301.05 58.56 301.05 51.08V33.48H295.15V23.89L301.84 23.36L303.34 9.98H314.07V23.36H324.55V33.48H314.07V50.9Q314.07 54.6 315.61 56.23Q317.15 57.85 319.71 57.85Q320.76 57.85 321.82 57.68Q322.87 57.5 323.84 57.15L325.95 66.21Q324.28 66.92 321.77 67.45Q319.27 67.97 316.19 67.97Z"/><path d="M348.83 68.06Q342.59 68.06 337.57 65.33Q332.55 62.61 329.65 57.5Q326.75 52.4 326.75 45.18Q326.75 38.05 329.69 32.95Q332.64 27.85 337.39 25.07Q342.15 22.3 347.34 22.3Q353.59 22.3 357.72 25.07Q361.86 27.85 363.88 32.6Q365.91 37.35 365.91 43.25Q365.91 44.92 365.73 46.55Q365.55 48.17 365.38 49.14H336.78L336.6 40.17H354.82Q354.82 36.73 353.15 34.49Q351.47 32.25 347.6 32.25Q345.49 32.25 343.47 33.39Q341.44 34.53 340.12 37.35Q338.8 40.17 338.89 45.18Q338.98 50.11 340.69 52.93Q342.41 55.74 345.05 56.93Q347.69 58.12 350.59 58.12Q353.15 58.12 355.48 57.37Q357.81 56.62 360.1 55.3L364.32 63.22Q361.07 65.51 356.93 66.79Q352.79 68.06 348.83 68.06Z"/><path d="M372.68 67.01V23.36H383.24L384.12 31.01H384.47Q386.85 26.61 390.15 24.46Q393.45 22.3 396.88 22.3Q398.73 22.3 399.96 22.52Q401.19 22.74 402.07 23.18L399.61 34.18Q398.55 33.92 397.59 33.79Q396.62 33.65 395.21 33.65Q392.75 33.65 390.06 35.41Q387.38 37.17 385.62 41.66V67.01Z"/><path d="M423.9 68.06Q417.74 68.06 412.77 65.33Q407.79 62.61 404.93 57.5Q402.07 52.4 402.07 45.18Q402.07 37.97 405.24 32.86Q408.41 27.76 413.6 25.03Q418.79 22.3 424.78 22.3Q428.83 22.3 432.04 23.58Q435.25 24.85 437.54 26.97L431.47 34.97Q430.32 34.01 428.87 33.39Q427.42 32.77 425.57 32.77Q422.49 32.77 420.2 34.27Q417.91 35.77 416.59 38.58Q415.27 41.4 415.27 45.18Q415.27 48.97 416.59 51.78Q417.91 54.6 420.16 56.09Q422.4 57.59 425.22 57.59Q427.42 57.59 429.35 56.8Q431.29 56.01 432.96 54.77L438.07 62.69Q435.34 65.16 431.64 66.61Q427.95 68.06 423.9 68.06Z"/><path d="M460.68 68.06Q454.43 68.06 449.42 65.33Q444.4 62.61 441.5 57.5Q438.59 52.4 438.59 45.18Q438.59 38.05 441.54 32.95Q444.49 27.85 449.24 25.07Q453.99 22.3 459.19 22.3Q465.43 22.3 469.57 25.07Q473.71 27.85 475.73 32.6Q477.75 37.35 477.75 43.25Q477.75 44.92 477.58 46.55Q477.4 48.17 477.23 49.14H448.63L448.45 40.17H466.67Q466.67 36.73 464.99 34.49Q463.32 32.25 459.45 32.25Q457.34 32.25 455.31 33.39Q453.29 34.53 451.97 37.35Q450.65 40.17 450.74 45.18Q450.83 50.11 452.54 52.93Q454.26 55.74 456.9 56.93Q459.54 58.12 462.44 58.12Q464.99 58.12 467.33 57.37Q469.66 56.62 471.95 55.3L476.17 63.22Q472.91 65.51 468.78 66.79Q464.64 68.06 460.68 68.06Z"/><path d="M484.53 67.01V23.36H495.09L495.97 28.9H496.32Q499.05 26.17 502.48 24.24Q505.91 22.3 510.31 22.3Q517.53 22.3 520.7 27.01Q523.87 31.72 523.87 39.9V67.01H510.93V41.57Q510.93 36.82 509.65 35.06Q508.38 33.3 505.56 33.3Q503.1 33.3 501.34 34.4Q499.58 35.5 497.47 37.53V67.01Z"/><path d="M549.47 67.97Q541.38 67.97 537.86 63.27Q534.34 58.56 534.34 51.08V33.48H528.44V23.89L535.13 23.36L536.63 9.98H547.36V23.36H557.83V33.48H547.36V50.9Q547.36 54.6 548.9 56.23Q550.44 57.85 552.99 57.85Q554.05 57.85 555.11 57.68Q556.16 57.5 557.13 57.15L559.24 66.21Q557.57 66.92 555.06 67.45Q552.55 67.97 549.47 67.97Z"/><path d="M564.17 67.01V23.36H574.73L575.61 31.01H575.96Q578.34 26.61 581.64 24.46Q584.94 22.3 588.37 22.3Q590.22 22.3 591.45 22.52Q592.68 22.74 593.56 23.18L591.1 34.18Q590.04 33.92 589.07 33.79Q588.11 33.65 586.7 33.65Q584.23 33.65 581.55 35.41Q578.87 37.17 577.11 41.66V67.01Z"/><path d="M605.53 68.06Q601.57 68.06 598.62 66.3Q595.67 64.54 594.09 61.55Q592.51 58.56 592.51 54.86Q592.51 47.82 598.31 43.99Q604.12 40.17 617.06 38.85Q616.97 36.91 616.22 35.55Q615.47 34.18 613.98 33.43Q612.48 32.69 610.19 32.69Q607.47 32.69 604.65 33.65Q601.83 34.62 598.58 36.47L594 28.02Q596.82 26.26 599.81 24.99Q602.8 23.71 606.01 23.01Q609.23 22.3 612.66 22.3Q618.29 22.3 622.12 24.46Q625.95 26.61 627.97 30.97Q629.99 35.33 629.99 42.1V67.01H619.43L618.55 62.52H618.2Q615.39 64.98 612.31 66.52Q609.23 68.06 605.53 68.06ZM609.84 57.94Q612.04 57.94 613.71 56.97Q615.39 56.01 617.06 54.33V46.94Q612.48 47.56 609.8 48.53Q607.11 49.49 606.01 50.86Q604.91 52.22 604.91 53.89Q604.91 55.92 606.28 56.93Q607.64 57.94 609.84 57.94Z"/><path d="M650.59 67.97Q646.19 67.97 643.59 66.17Q640.99 64.37 639.85 61.07Q638.71 57.77 638.71 53.37V5.41H651.64V53.89Q651.64 56.01 652.39 56.75Q653.14 57.5 654.02 57.5Q654.37 57.5 654.68 57.46Q654.99 57.41 655.51 57.33L657.1 66.92Q656.04 67.36 654.41 67.67Q652.79 67.97 650.59 67.97Z"/><path d="M681.21 68.06Q674.96 68.06 669.95 65.33Q664.93 62.61 662.03 57.5Q659.12 52.4 659.12 45.18Q659.12 38.05 662.07 32.95Q665.02 27.85 669.77 25.07Q674.52 22.3 679.71 22.3Q685.96 22.3 690.1 25.07Q694.23 27.85 696.26 32.6Q698.28 37.35 698.28 43.25Q698.28 44.92 698.11 46.55Q697.93 48.17 697.75 49.14H669.15L668.98 40.17H687.19Q687.19 36.73 685.52 34.49Q683.85 32.25 679.98 32.25Q677.87 32.25 675.84 33.39Q673.82 34.53 672.5 37.35Q671.18 40.17 671.27 45.18Q671.35 50.11 673.07 52.93Q674.79 55.74 677.43 56.93Q680.07 58.12 682.97 58.12Q685.52 58.12 687.85 57.37Q690.19 56.62 692.47 55.3L696.7 63.22Q693.44 65.51 689.31 66.79Q685.17 68.06 681.21 68.06Z"/><path d="M705.06 67.01V23.36H715.62L716.5 28.9H716.85Q719.58 26.17 723.01 24.24Q726.44 22.3 730.84 22.3Q738.06 22.3 741.23 27.01Q744.39 31.72 744.39 39.9V67.01H731.46V41.57Q731.46 36.82 730.18 35.06Q728.91 33.3 726.09 33.3Q723.63 33.3 721.87 34.4Q720.11 35.5 717.99 37.53V67.01Z"/></g></symbol>
+<symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></symbol>
+</defs>
+</svg>
+
+<div class="header">
+  <div class="header-inner">
+    <a href="https://registercentralen.com" aria-label="Registercentralen"><svg class="logo" viewBox="0 0 758 91" role="img" aria-label="Registercentralen"><use href="#rc-logo"/></svg></a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Lathund för Sportadmin</h1>
+    <p>Det föreningar och ledare oftast frågar om Registercentralen, och vart ni hänvisar resten.</p>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="callout important">
+    <div class="callout-title"><svg width="18" height="18"><use href="#i-info"/></svg>Registercentralen i korthet</div>
+    <p><strong>För barn och äldres trygghet. Registerkontrollen gjord. Och går att visa.</strong></p>
+    <p>Registercentralen sköter registerkontrollen åt föreningen. Vi påminner ledarna, tar emot utdraget, kontrollerar att det är äkta hos Polisen och antecknar att det har visats upp. Föreningen ser vilka som är klara och vilka som återstår.</p>
+  </div>
+
+  <div class="section" id="kom-igang">
+    <h2>Så kommer föreningen igång</h2>
+    <p>På <a href="https://registercentralen.com/sportadmin">registercentralen.com/sportadmin</a> eller via sidan Registerutdrag i Sportadmin.</p>
+    <div class="process-flow">
+      <div class="process-step"><div class="process-indicator"><div class="process-number">1</div><div class="process-line"></div></div><div class="process-content"><h4>Signera avtalet</h4><p>Med BankID direkt, eller skicka det till den som tecknar föreningen.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">2</div><div class="process-line"></div></div><div class="process-content"><h4>Dela API-nyckeln från Sportadmin</h4><p>Föreningen väljer vilka som ska läsas in.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">3</div><div class="process-line"></div></div><div class="process-content"><h4>Registercentralen sköter resten</h4><p>Föreningen kan boka ett uppstartsmöte om den vill.</p></div></div>
+    </div>
+    <div class="price">
+      <div><h4>Årsavgift</h4><strong>2 500 kr</strong><p>Per år inklusive moms, oavsett antal ledare.</p></div>
+      <div><h4>Avtalstid</h4><strong>12 månader</strong><p>Ingen uppstartsavgift.</p></div>
+      <div><h4>Rabatt</h4><strong>1 000 kr</strong><p>Lägre avgift 2028 för föreningar som får certifikatet under 2027. Sportadmin står för rabatten.</p></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="vilka">
+    <h2>Vilka som läses in</h2>
+    <div class="feature-grid">
+      <div class="feature-card"><svg><use href="#i-users"/></svg><div class="feature-text"><h4>Roller</h4><p>Alla som är markerade som ledare läses alltid in. Föreningen kan lägga till fler benämningar, till exempel Styrelse eller Volontär.</p></div></div>
+      <div class="feature-card"><svg><use href="#i-cal"/></svg><div class="feature-text"><h4>Perioder</h4><p>Bara personer i aktuella perioder räknas. En person kommer med 30 dagar före periodstart och ligger kvar till 30 dagar efter periodens slut.</p></div></div>
+    </div>
+    <div class="action-card">
+      <h4><svg width="20" height="20"><use href="#i-check"/></svg>Enkel synk <span class="badge">Rekommenderas</span></h4>
+      <p>Föreningen väljer vilka roller som ska läsas in. Det räcker för de flesta.</p>
+    </div>
+    <div class="action-card">
+      <h4><svg width="20" height="20"><use href="#i-sliders"/></svg>Anpassad synk</h4>
+      <p>För föreningar där urvalet styrs av grupper snarare än roller. Där går det att läsa in hela grupper, undanta grupper eller roller och välja perioder.</p>
+    </div>
+    <p>Inställningarna finns i Registercentralen under Inställningar, Sportadmin-synk.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="administratorer">
+    <h2>Administratörer</h2>
+    <p>Nya administratörer läggs till under Inställningar. Det finns ingen gräns för hur många administratörer föreningen kan ha.</p>
+    <div class="feature-grid">
+      <div class="feature-card"><svg><use href="#i-user"/></svg><div class="feature-text"><h4>Huvudadministratör</h4><p>Ser och hanterar allt i föreningen: alla avdelningar, alla personer och inställningarna.</p></div></div>
+      <div class="feature-card"><svg><use href="#i-folder"/></svg><div class="feature-text"><h4>Avdelningsadministratör</h4><p>Ser och hanterar bara sin egen avdelning, till exempel en sektionsansvarig som följer upp sina ledare.</p></div></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="automatiskt">
+    <h2>Vad som händer automatiskt</h2>
+    <div class="callout tip">
+      <div class="callout-title"><svg width="18" height="18"><use href="#i-info"/></svg>Tipsa ledarna om guiderna</div>
+      <p>Ledarnas egen infosida och en klickbar guide med skärmbilder visar hur man hämtar sitt utdrag och laddar upp det.</p>
+      <div class="btn-group">
+        <a class="btn" href="https://info.registercentralen.com/anvandare"><svg width="16" height="16"><use href="#i-link"/></svg>Info till användare</a>
+        <a class="btn" href="https://registercentralen.com/guide"><svg width="16" height="16"><use href="#i-link"/></svg>Öppna steg-för-steg-guiden</a>
+      </div>
+    </div>
+    <div class="process-flow">
+      <div class="process-step"><div class="process-indicator"><div class="process-number">1</div><div class="process-line"></div></div><div class="process-content"><h4>Ledaren får besked</h4><p>När en person läses in skickar vi ett utskick med vad som ska göras.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">2</div><div class="process-line"></div></div><div class="process-content"><h4>Vi påminner</h4><p>Vi påminner tills utdraget är uppvisat. Påminnelserna går via Kivra, och den som inte har Kivra får dem med sms och mejl.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">3</div><div class="process-line"></div></div><div class="process-content"><h4>Ledaren laddar upp sitt utdrag</h4><p>Inloggningen sker med BankID. Utdraget hämtas från en digital brevlåda, till exempel Kivra.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">4</div><div class="process-line"></div></div><div class="process-content"><h4>Vi kontrollerar utdraget hos Polisen</h4><p>Äktheten i Polisens kontrolltjänst, att det är rätt typ av utdrag och att det är högst sex månader gammalt.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">5</div><div class="process-line"></div></div><div class="process-content"><h4>Vi antecknar att utdraget har visats upp</h4><p>Anteckningen har datum, utdragstyp och giltig till. Den säger ingenting om vad utdraget innehåller.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">6</div><div class="process-line"></div></div><div class="process-content"><h4>Ny kontroll enligt föreningens intervall</h4><p>Föreningen ställer in det per avdelning, oftast en gång per år. Ledaren påminns i god tid.</p></div></div>
+    </div>
+
+    <div class="callout success" style="margin-top:32px">
+      <div class="callout-title"><svg width="18" height="18"><use href="#i-check"/></svg>Hur länge gäller ett uppvisat utdrag?</div>
+      <p>Utdraget får vara <strong>högst sex månader gammalt</strong> när det visas upp. Det är lagens regel sedan 1 mars 2026.</p>
+      <p>Lagen har ingen giltighetstid. Datumet "giltig till" i Registercentralen är föreningens eget intervall.</p>
+      <p><a href="https://registercentralen.com/kunskap/hur-lange-galler-utdrag-belastningsregistret">Läs mer om hur gammalt utdraget får vara</a></p>
+    </div>
+
+    <h3>Ledare i flera föreningar</h3>
+    <p>En uppladdning räcker. Ledaren visar upp samma utdrag för de andra föreningarna med några klick i Registercentralen. Ett pappersutdrag som visats upp i original gäller bara i den föreningen.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="agera">
+    <h2>När föreningen behöver agera</h2>
+    <div class="callout tip">
+      <div class="callout-title"><svg width="18" height="18"><use href="#i-info"/></svg>Ansvarig får alltid besked</div>
+      <p>Varje gång föreningen behöver hantera något eller fatta ett beslut meddelas ansvarig direkt, och sedan regelbundet tills det är hanterat. Allt annat sköts automatiskt.</p>
+    </div>
+    <div class="action-card"><h4><svg width="20" height="20"><use href="#i-mail"/></svg>Någon har inte visat upp sitt utdrag trots påminnelser</h4><p>Föreningen får ett mejl om vilka som återstår.</p></div>
+    <div class="action-card"><h4><svg width="20" height="20"><use href="#i-doc"/></svg>En person väntar på manuell granskning</h4><p>Föreningen får mejl och sms. Personen syns i Inkorgen på Översikt.</p></div>
+    <div class="action-card"><h4><svg width="20" height="20"><use href="#i-info"/></svg>Ett utdrag är inte giltigt eller går inte att kontrollera</h4><p>Ledaren skickas till manuell granskning, och ansvarig meddelas direkt.</p></div>
+    <div class="action-card"><h4><svg width="20" height="20"><use href="#i-clock"/></svg>Ett utdrag har gått ut</h4><p>Föreningen får ett mejl dagen efter.</p></div>
+    <div class="action-card"><h4><svg width="20" height="20"><use href="#i-archive"/></svg>En ledare har slutat</h4><p>Med Sportadmin-synken arkiveras personen automatiskt inom ett dygn.</p></div>
+    <p>Vad som gäller för den som inte har visat upp sitt utdrag bestämmer föreningen själv. Registercentralen visar att kontrollen är gjord eller inte gjord, och meddelar ansvarig när ett beslut behöver fattas, med vår rekommendation.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="manuell">
+    <h2>Manuell granskning</h2>
+    <p>Manuell granskning används när ett utdrag inte kan kontrolleras i Polisens kontrolltjänst. Ledaren visar då upp utdraget i original för en administratör, som markerar det som uppvisat.</p>
+    <h3>När den används</h3>
+    <ul class="reason-list">
+      <li><strong>Ledaren har utdraget på papper eller saknar digital brevlåda.</strong> Ledaren begär manuell granskning efter inloggning.</li>
+      <li><strong>Ledaren är 15 till 17 år.</strong> Polisen skickar utdraget på papper, och ledaren hamnar på manuell granskning automatiskt.</li>
+      <li><strong>Föreningen begär det åt ledaren.</strong> Öppna personen under Användare och välj Begär manuell granskning.</li>
+      <li><strong>Ledaren skriver till vår support,</strong> till exempel om ledaren saknar eget BankID. Då lägger vi in begäran åt ledaren.</li>
+      <li><strong>Registercentralen skickar ledaren till manuell granskning.</strong> Det sker när vi inte kan kontrollera utdraget hos Polisen, när uppladdningen har blivit fel flera gånger, när utdraget inte är giltigt, eller när ett pappersutdrag har laddats upp trots att vi har bett om ett digitalt.</li>
+    </ul>
+    <p>Ledaren påminns om att visa upp utdraget på plats för ansvarig, tills ansvarig har kontrollerat och bedömt det och markerat det i Registercentralen.</p>
+    <h3>Så gör administratören</h3>
+    <div class="process-flow">
+      <div class="process-step"><div class="process-indicator"><div class="process-number">1</div><div class="process-line"></div></div><div class="process-content"><h4>Titta på utdraget i original</h4><p>Utfärdat av Polismyndigheten, rätt namn och personnummer, rätt typ av utdrag och högst sex månader gammalt. Lämna tillbaka det, utan kopia och utan foto.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">2</div><div class="process-line"></div></div><div class="process-content"><h4>Markera i Registercentralen</h4><p>Öppna personen från Inkorgen eller under Användare. Välj Markera som uppvisat, registertyp och utfärdandedatum, och spara. Skriv aldrig något om utdragets innehåll i anteckningsfältet.</p></div></div>
+      <div class="process-step"><div class="process-indicator"><div class="process-number">3</div><div class="process-line"></div></div><div class="process-content"><h4>Klart</h4><p>Personen får status Uppvisat, och vi påminner när det är dags igen.</p></div></div>
+    </div>
+    <p>Ett utdrag som visats upp i original gäller bara i den föreningen. Vad föreningen gör med det den ser i ett utdrag avgör den själv.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="aldrar">
+    <h2>Olika åldrar</h2>
+    <p>Åldern räknas fram ur personnumret. Den som är under 18 år kan inte ta emot myndighetspost digitalt, så Polisen skickar utdraget på papper.</p>
+    <ul class="reason-list">
+      <li><strong>Under 15 år:</strong> ska inte visa upp något utdrag och kan inte läggas till.</li>
+      <li><strong>15 till 17 år:</strong> manuell granskning. Utdraget kommer på papper och visas upp i original. En vårdnadshavare behöver ofta hjälpa till med beställningen.</li>
+      <li><strong>18 år och äldre:</strong> ordinarie flöde. Utan digital brevlåda blir det manuell granskning.</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="fragor">
+    <h2>Vanliga frågor</h2>
+    <div class="faq-item">
+      <h3>Hur gör en ledare som inte har Kivra eller någon digital brevlåda?</h3>
+      <p>Då kommer utdraget med vanlig post, och det blir en manuell granskning. Ledaren visar upp utdraget på plats för ansvarig i föreningen, som kontrollerar det och markerar det som uppvisat i Registercentralen. Påminnelserna går med sms och mejl i stället för via Kivra. <a href="#manuell">Så går manuell granskning till</a></p>
+    </div>
+    <div class="faq-item">
+      <h3>Ledarna har redan visat upp utdrag och har ett datum i Sportadmin. Måste de beställa nya?</h3>
+      <p>Nej. Datumet följer inte med från Sportadmin, men föreningen för in det själv. I uppstarten, när ledarna har lästs in, anger föreningen ett slutdatum för varje person som redan har visat upp ett utdrag. Vi påminner när det datumet närmar sig. Det går också att göra senare i Registercentralen, person för person.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Vad händer om en ledare inte har ett giltigt utdrag?</h3>
+      <p>Ansvarig i föreningen meddelas direkt, och sedan i en veckovis sammanställning så länge det finns ärenden att hantera, med vår rekommendation. Registercentralen fattar aldrig något beslut om personen. Föreningen avgör enligt sina egna rutiner, också för den som inte visar upp något utdrag.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Varför gick uppladdningen inte igenom?</h3>
+      <p>Oftast är filen inte ett digitalt utdrag, hela utdraget syns inte, det är fel typ eller äldre än sex månader. Orsaken visas direkt efter uppladdningen.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Vad sparas om ledaren?</h3>
+      <p>Utdraget raderas automatiskt efter kontrollen. Vi sparar en anteckning om att det visats upp, med datum och utdragstyp, aldrig vad det innehåller. Föreningen är personuppgiftsansvarig och Registercentralen personuppgiftsbiträde.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="hanvisa">
+    <h2>Vart ni hänvisar</h2>
+    <div class="action-card"><h4>En förening som vill komma igång</h4><p><a href="https://registercentralen.com/sportadmin">registercentralen.com/sportadmin</a></p></div>
+    <div class="action-card"><h4>En ledare som ska ladda upp</h4><p><a href="https://info.registercentralen.com/anvandare">Info till användare</a>, med klickbar guide</p></div>
+    <div class="action-card"><h4>En administratör i föreningen</h4><p><a href="https://info.registercentralen.com/administrator">Info till administratör</a></p></div>
+  </div>
+
+</div>
+
+<div class="help-wrap">
+  <div class="help-box">
+    <h3>Har ni frågor?</h3>
+    <p>Skriv till <a href="mailto:support@registercentralen.com">support@registercentralen.com</a>. Vi svarar vardagar.</p>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-inner">
+    <svg class="logo" viewBox="0 0 758 91" role="img" aria-label="Registercentralen"><use href="#rc-logo"/></svg>
+    <p class="footer-text">Automatiserad kontroll av utdrag ur belastningsregistret för föreningar och verksamheter inom omsorg och välfärd.</p>
+    <div class="footer-links">
+      <a href="https://registercentralen.com">registercentralen.com</a>
+      <a href="https://registercentralen.com/sakerhet">Säkerhet</a>
+      <a href="https://registercentralen.com/integritetspolicy">Integritetspolicy</a>
+    </div>
+    <div class="footer-meta">
+      <span>Registercentralen Sverige AB</span>
+      <span>Org.nr 559473-6521</span>
+      <span>Besöksadress Torggatan 10, 891 33 Örnsköldsvik</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
